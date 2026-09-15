@@ -6,7 +6,9 @@ if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
 	$themePath = Join-Path $PSScriptRoot "cobalt2.omp.json"
 	$ompCache = Join-Path $env:TEMP "minimal_omp_init.ps1"
 	if (Test-Path $themePath) {
-		if (-not (Test-Path $ompCache)) {
+		$cacheIsMissingOrStale = -not (Test-Path $ompCache) -or
+			(Get-Item $themePath).LastWriteTimeUtc -gt (Get-Item $ompCache).LastWriteTimeUtc
+		if ($cacheIsMissingOrStale) {
 			oh-my-posh init pwsh --config $themePath | Out-File $ompCache -Encoding utf8 -Force
 		}
 		. $ompCache

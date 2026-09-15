@@ -15,7 +15,7 @@
           "style": "diamond",
           "template": "{{ .Path }} ",
           "type": "path"
-        },
+        }
       ],
       "type": "prompt"
     },
