@@ -2,7 +2,9 @@
 # This file is loaded by Microsoft.PowerShell_profile.ps1.
 # Keep this file local so no external repository is contacted at startup.
 
-if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
+$EnableOhMyPosh = $false
+
+if ($EnableOhMyPosh -and (Get-Command oh-my-posh -ErrorAction SilentlyContinue)) {
 	$themePath = Join-Path $PSScriptRoot "cobalt2.omp.json"
 	$ompCache = Join-Path $env:TEMP "minimal_omp_init.ps1"
 	if (Test-Path $themePath) {
@@ -12,6 +14,12 @@ if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
 			oh-my-posh init pwsh --config $themePath | Out-File $ompCache -Encoding utf8 -Force
 		}
 		. $ompCache
+	}
+}
+else {
+	function global:prompt {
+		$folder = (Get-Location).ProviderPath | Split-Path -Leaf
+		" $folder  "
 	}
 }
 
